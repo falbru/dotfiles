@@ -3,7 +3,7 @@
 - **OS**: Ubuntu 26.04
 - **DE**: GNOME 50
 - **Shell**: zsh
-- **Text Editor**: Kakoune
+- **Editor**: Kakoune
 
 ![screenshot of my desktop](./screenshots/desktop.png)
 

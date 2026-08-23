@@ -154,6 +154,10 @@ hook global WinSetOption filetype=(javascript|typescript|c|cpp|python|go) %{
     set-option window lsp_hover_anchor true
     set-option window lsp_snippet_support false
 
+    map global goto d <esc>:lsp-definition<ret> -docstring 'LSP definition'
+    map global goto r <esc>:lsp-references<ret> -docstring 'LSP references'
+    map global goto y <esc>:lsp-type-definition<ret> -docstring 'LSP type definition'
+
     map window user -docstring 'enter lsp mode' l ':enter-user-mode lsp<ret>'
 
     map window user -docstring 'open lsp hover' <space> ':lsp-hover<ret>'

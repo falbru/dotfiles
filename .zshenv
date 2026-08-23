@@ -5,3 +5,5 @@ export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/
 export XCURSOR_THEME="Yaru"
 
 export ZSH_IGNORED_MODULES=("nvm" "pnpm" "pyenv")
+
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
