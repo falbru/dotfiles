@@ -2,6 +2,10 @@
 #     set-option global jumpclient %val{client}
 # }
 
+# define-command ide %{
+
+# }
+
 hook global FocusIn .* %{
     evaluate-commands %sh{
         for master in $kak_opt_kakodemon_masters; do

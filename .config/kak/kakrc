@@ -1,7 +1,7 @@
 # general
 set-option global grepcmd 'ag --column --nocolor --ignore-dir .git'
 set-option global autoreload yes
-set-option global ui_options 'kakodemon_font=UbuntuMono 15' 'kakodemon_font_menu=UbuntuMono 13' 'kakodemon_font_infobox=UbuntuMono 13' 'kakodemon_font_statusbar=UbuntuMono 12'
+set-option global ui_options 'kakodemon_font=Fira Code Retina 14' 'kakodemon_font_menu=Fira Code Retina 12' 'kakodemon_font_infobox=Fira Code Retina 12' 'kakodemon_font_statusbar=Fira Code Retina 11' 'kakodemon_line_height_scale=120'
 hook global -once ModuleLoaded (x11|wayland) %{ set-option global termcmd 'ptyxis -x' }
 
 set-face global CurSearch +u
@@ -11,18 +11,18 @@ add-highlighter global/ regex \b(TODO|FIXME|XXX|NOTE)\b 0:default+rb
 
 add-highlighter global/ show-matching
 hook global BufCreate .* %[
-    add-highlighter buffer/ number-lines -full-relative
+    add-highlighter buffer/ number-lines -full-relative -separator '  '
     add-highlighter buffer/ wrap -indent
 ]
 
 add_inactive_client_indicators
 
-# statusline
-hook global WinDisplay .* %{
-    modeline-update-git-branch
-    modeline-update-git-dirty
-    modeline-update-git-fetch
-}
+# modeline
+# hook global WinDisplay .* %{
+#     modeline-update-git-branch
+#     modeline-update-git-dirty
+#     modeline-update-git-fetch
+# }
 
 set-option global modelinefmt '{blue}%val{bufname} {comment}(%opt{filetype}) {red}[%opt{modeline_git_branch}{magenta}%opt{modeline_git_dirty}%opt{modeline_git_fetch}{red}] '
 set-option -add global modelinefmt '%val{cursor_line}:%val{cursor_char_column} '
@@ -111,7 +111,7 @@ hook global BufSetOption filetype=(c|cpp) %{
     set-option buffer formatcmd 'clang-format --style Microsoft'
 }
 
-hook global BufSetOption filetype=(javascript|typescript|json) %{
+hook global BufSetOption filetype=(javascript|typescript|jsx|tsx|json) %{
     set-option buffer formatcmd "prettier --stdin-filepath=%val{buffile}"
 }
 
@@ -124,13 +124,17 @@ hook global BufSetOption filetype=go %{
 }
 
 ## autoformat
-hook global BufSetOption filetype=go %{
+hook global BufSetOption filetype=(go|cpp) %{
     hook -group autoformat window BufWritePre .* format
 }
 
 # window management
 define-command ide %{
-    new %{ rename-client tools }
+    new %{ rename-client docs; buffer *scratch* }
+    new %{ rename-client tools; buffer *debug* }
+
+    set-option global toolsclient 'tools'
+    set-option global docsclient 'docs'
 }
 
 # === PLUGINS ===
@@ -148,7 +152,7 @@ hook global ModuleLoaded kakodemon %{
 ## kak-lsp
 eval %sh{kak-lsp}
 
-hook global WinSetOption filetype=(javascript|typescript|c|cpp|python|go) %{
+hook global WinSetOption filetype=(javascript|typescript|jsx|tsx|c|cpp|python|go) %{
     set-option window lsp_auto_highlight_references true
     set-option window lsp_hover_max_lines 1000
     set-option window lsp_hover_anchor true
@@ -168,10 +172,10 @@ hook global WinSetOption filetype=(javascript|typescript|c|cpp|python|go) %{
     lsp-enable-window
 }
 
-## kak-tree-sitter
+# kak-tree-sitter
 eval %sh{ kak-tree-sitter -dks --init $kak_session --with-highlighting }
 
-## auto-pairs
+# auto-pairs
 bundle auto-pairs.kak https://github.com/alexherbo2/auto-pairs.kak %{
     enable-auto-pairs
 }
@@ -254,7 +258,5 @@ bundle secure-local-kakrc https://codeberg.org/ficd/secure-local-kakrc %{
     require-module local-kakrc
     set-option global local_kakrc_autoload true
 }
-
-bundle-theme dabruin.kak https://codeberg.org/seminorm/dabruin.kak.git
 
 colorscheme intern

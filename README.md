@@ -8,7 +8,14 @@
 ![screenshot of my desktop](./screenshots/desktop.png)
 
 # Installation
-I use GNU Stow to symlink my dotfiles to the home directory. In order to apply my configuration, cd into the repository and execute the following command:
+
+I use GNU Stow to symlink my dotfiles to the home directory. In order to apply my configuration, first ensure that all submodules are updated:
+
+```sh
+git submodule update --init
+```
+
+Then execute the following command inside the repository:
 
 ```sh
 stow -t ~ .
